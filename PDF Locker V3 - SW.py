@@ -1,19 +1,8 @@
 import os
-import subprocess
-import sys
 from tkinter import Tk, filedialog, simpledialog, Button, Label, Frame
 
-# Function to install packages via pip
-def install_package(package):
-    subprocess.check_call([sys.executable, "-m", "pip", "install", package])
+from pypdf import PdfReader, PdfWriter
 
-# Try to import required packages, install if they are missing
-try:
-    from PyPDF2 import PdfReader, PdfWriter
-except ImportError:
-    print("PyPDF2 not found. Installing...")
-    install_package("PyPDF2")
-    from PyPDF2 import PdfReader, PdfWriter
 
 def lock_pdf(input_pdf, output_pdf, password):
     # Create a PdfReader object to read the input PDF
@@ -26,7 +15,7 @@ def lock_pdf(input_pdf, output_pdf, password):
         writer.add_page(reader.pages[page_num])
 
     # Encrypt the PDF with the given password
-    writer.encrypt(user_pwd=password, owner_pwd=None, use_128bit=True)
+    writer.encrypt(user_password=password, algorithm="AES-256")
 
     # Write the encrypted PDF to the output file
     with open(output_pdf, 'wb') as output_file:
