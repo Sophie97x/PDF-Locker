@@ -1,1 +1,1 @@
-pypdf[crypto]==6.21.4
+pypdf[crypto]==7.2.0
